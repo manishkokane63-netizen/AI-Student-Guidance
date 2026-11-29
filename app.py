@@ -460,29 +460,32 @@ SKILL_GROUPS = {
 }
 
 
+
 INTEREST_ALIASES = {
-    "cs": "computer science",
-    "computer": "computer science",
-    "programming": "computer science",
-    "software": "computer science",
-    "computer science & software development": "computer science",
-    "data": "data science",
-    "analytics": "data science",
-    "data science & analytics": "data science",
-    "ai": "artificial intelligence",
-    "machine learning": "artificial intelligence",
-    "ml": "artificial intelligence",
-    "artificial intelligence & machine learning": "artificial intelligence",
-    "security": "cybersecurity",
+    "computer science": "computer science",
+    "artificial intelligence": "artificial intelligence",
+    "data science": "data science",
+    "cybersecurity": "cybersecurity",
     "cyber security": "cybersecurity",
+    "web development": "web development",
+    "app development": "web development",
+    "software development": "computer science",
+    "cloud computing": "cloud computing",
+    "business": "business",
     "business management": "business",
-    "business & management": "business",
-    "management": "business",
-    "web": "web development",
-    "website": "web development",
-    "cloud": "cloud computing",
-    "research & higher education": "research"
+    "research": "research",
+    "research and development": "research",
+    "machine learning": "artificial intelligence",
+    "internet of things": "computer science",
+    "internet of things (iot)": "computer science",
+    "networking": "computer science",
+    "computer networking": "computer science",
+    "database management": "computer science",
+    "digital marketing": "business",
+    "ai": "artificial intelligence",
+    "ml": "artificial intelligence"
 }
+
 
 
 def clean_percentage(value):
