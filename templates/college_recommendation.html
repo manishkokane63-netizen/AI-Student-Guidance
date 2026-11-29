@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Recommendation System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3fa;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #1455c0;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .college {
+            background: #f0f5ff;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>🎓 College Recommendation System</h2>
+    <p>Find a suitable college according to your preferences.</p>
+
+    <form method="POST">
+
+        <label>Select Course</label>
+        <select name="course" required>
+            <option value="">Choose Course</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="MCA">MCA</option>
+        </select>
+
+        <label>Preferred City</label>
+        <input type="text" name="location"
+               placeholder="Enter city name" required>
+
+        <label>Maximum Annual Budget (₹)</label>
+        <input type="number" name="budget"
+               placeholder="Enter your budget" min="0">
+
+        <button type="submit">Find Colleges</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Recommended Colleges</h3>
+
+    {% if colleges %}
+        {% for college in colleges %}
+            <div class="college">
+                <h3>{{ college.name }}</h3>
+                <p>Course: {{ college.course }}</p>
+                <p>Location: {{ college.location }}</p>
+                <p>Sample Annual Fees: ₹{{ college.fees }}</p>
+            </div>
+        {% endfor %}
+    {% elif request.method == "POST" %}
+        <p>No matching colleges found. Try changing your preferences.</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+</body>
+</html>

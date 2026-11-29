@@ -1,0 +1,12 @@
+.env
+*.db
+__pycache__/
+*.pyc
+.idea/
+venv/
+.venv/
+*.zip
+
+/AI_Student_Guidance/
+templates/Untitled-2.md
+app_backup.py

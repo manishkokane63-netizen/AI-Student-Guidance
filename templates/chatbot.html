@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduBot | AI Academic Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf1ff, #f5f7fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 950px;
+            height: 90vh;
+            min-height: 550px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+
+        .chat-header {
+            background: linear-gradient(135deg, #123b75, #1769c2);
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .chat-header h1 {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .chat-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .status {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #c8ffd5;
+        }
+
+        /* MESSAGES */
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            background: #f7f9fd;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message.user {
+            align-items: flex-end;
+        }
+
+        .message.bot {
+            align-items: flex-start;
+        }
+
+        .message-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #596579;
+            margin-bottom: 6px;
+        }
+
+        .message-bubble {
+            max-width: 85%;
+            padding: 14px 17px;
+            border-radius: 14px;
+            line-height: 1.7;
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .user .message-bubble {
+            background: #1766bd;
+            color: white;
+            border-bottom-right-radius: 3px;
+        }
+
+        .bot .message-bubble {
+            background: #e8eef8;
+            color: #202b3c;
+            border-bottom-left-radius: 3px;
+        }
+
+        /* TYPING INDICATOR */
+
+        .typing {
+            display: none;
+            margin: 0 24px 12px;
+            color: #68758a;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .typing.show {
+            display: block;
+        }
+
+        /* INPUT */
+
+        .chat-input-area {
+            padding: 18px;
+            border-top: 1px solid #e5e9f0;
+            background: white;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        #userInput {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #ccd5e2;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        #userInput:focus {
+            border-color: #1766bd;
+            box-shadow: 0 0 0 3px rgba(23, 102, 189, 0.1);
+        }
+
+        #sendButton {
+            padding: 0 25px;
+            border: none;
+            border-radius: 10px;
+            background: #1766bd;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #sendButton:hover {
+            background: #104c91;
+        }
+
+        #sendButton:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* SUGGESTIONS */
+
+        .suggestion-heading {
+            margin-top: 17px;
+            margin-bottom: 10px;
+            color: #36465d;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .suggestion {
+            background: #eef4ff;
+            color: #17477f;
+            border: 1px solid #d6e4fa;
+            padding: 9px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .suggestion:hover {
+            background: #d9e9ff;
+            border-color: #1766bd;
+        }
+
+        .suggestion:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 11px;
+            color: #7b8493;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #1766bd;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0;
+            }
+
+            .chat-container {
+                height: 100vh;
+                min-height: 100vh;
+                border-radius: 0;
+            }
+
+            .chat-header {
+                padding: 18px 12px;
+            }
+
+            .chat-header h1 {
+                font-size: 21px;
+            }
+
+            .chat-messages {
+                padding: 16px;
+            }
+
+            .message-bubble {
+                max-width: 95%;
+            }
+
+            .chat-input-area {
+                padding: 12px;
+            }
+
+            #userInput {
+                padding: 12px;
+            }
+
+            #sendButton {
+                padding: 0 17px;
+            }
+
+            .suggestion {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <!-- HEADER -->
+
+    <header class="chat-header">
+
+        <h1>🤖 EduBot - AI Assistant</h1>
+
+        <p>
+            Smart Student Admission & Academic Guidance System
+        </p>
+
+        <div class="status">
+            ● Academic Assistant
+        </div>
+
+    </header>
+
+
+    <!-- CHAT MESSAGES -->
+
+    <main class="chat-messages" id="chatMessages">
+
+        <div class="message bot">
+
+            <div class="message-label">🤖 EduBot</div>
+
+            <div class="message-bubble">Hello! Welcome to EduBot.
+
+I am your Student Admission and Academic Guidance Assistant.
+
+I can help you with:
+
+1. Admission process and eligibility.
+2. Required admission documents.
+3. Course information and fee structure.
+4. Scholarships and educational opportunities.
+5. BCA, MCA and other postgraduate courses.
+6. Career guidance and job opportunities.
+7. Programming, Artificial Intelligence and technology.
+8. Skills, internships and professional development.
+
+You can ask questions in English, Hindi or Hinglish.
+
+How can I help you today?</div>
+
+        </div>
+
+    </main>
+
+
+    <!-- TYPING INDICATOR -->
+
+    <div class="typing" id="typingIndicator">
+        EduBot is preparing your answer...
+    </div>
+
+
+    <!-- INPUT AREA -->
+
+    <section class="chat-input-area">
+
+        <form id="chatForm">
+
+            <div class="input-row">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask your academic question..."
+                    autocomplete="off"
+                    maxlength="500"
+                    required
+                >
+
+                <button type="submit" id="sendButton">
+                    Send ➤
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- PROFESSIONAL QUESTIONS -->
+
+        <div class="suggestion-heading">
+            Frequently Asked Questions
+        </div>
+
+        <div class="suggestions">
+
+            <button class="suggestion" type="button"
+                data-question="What is the complete student admission process?">
+                Admission Process
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="What documents are required for student admission?">
+                Required Documents
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="What are the eligibility criteria for MCA admission?">
+                MCA Eligibility
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="Explain the fee structure and available scholarships.">
+                Fees & Scholarships
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="What are the best career opportunities after MCA?">
+                MCA Career Options
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="What is Artificial Intelligence and how is it used in education?">
+                Artificial Intelligence
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="Which programming languages should a computer science student learn?">
+                Programming Languages
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="What technical skills are required to become a software developer?">
+                Technical Skills
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="How can students find internships and gain practical experience?">
+                Internships
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="What is the difference between BCA and MCA?">
+                BCA vs MCA
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="What are the career opportunities in Data Science and Machine Learning?">
+                Data Science
+            </button>
+
+            <button class="suggestion" type="button"
+                data-question="How can I improve my academic performance and technical knowledge?">
+                Study Guidance
+            </button>
+
+        </div>
+
+
+        <div class="footer">
+            EduBot | AI-Enabled Smart Student Admission & Academic Guidance System
+        </div>
+
+        <div style="text-align:center;">
+            <a href="/dashboard" class="back-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+    // GET HTML ELEMENTS
+
+    const chatForm = document.getElementById("chatForm");
+
+    const userInput = document.getElementById("userInput");
+
+    const chatMessages = document.getElementById("chatMessages");
+
+    const sendButton = document.getElementById("sendButton");
+
+    const typingIndicator =
+        document.getElementById("typingIndicator");
+
+    const suggestionButtons =
+        document.querySelectorAll(".suggestion");
+
+
+    // PREVENT MULTIPLE SIMULTANEOUS REQUESTS
+
+    let isSending = false;
+
+
+    // ADD MESSAGE TO CHAT
+
+    function addMessage(sender, message) {
+
+        const messageDiv = document.createElement("div");
+
+        messageDiv.className =
+            sender === "You" ? "message user" : "message bot";
+
+
+        const label = document.createElement("div");
+
+        label.className = "message-label";
+
+        label.textContent =
+            sender === "You" ? "You" : "🤖 EduBot";
+
+
+        const bubble = document.createElement("div");
+
+        bubble.className = "message-bubble";
+
+        // Safe text rendering
+
+        bubble.textContent = message;
+
+
+        messageDiv.appendChild(label);
+
+        messageDiv.appendChild(bubble);
+
+        chatMessages.appendChild(messageDiv);
+
+
+        // AUTO SCROLL
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    }
+
+
+    // SEND MESSAGE TO FLASK BACKEND
+
+    async function sendMessage(message) {
+
+        const cleanMessage = message.trim();
+
+        if (!cleanMessage || isSending) {
+            return;
+        }
+
+        isSending = true;
+
+        addMessage("You", cleanMessage);
+
+        userInput.value = "";
+
+        sendButton.disabled = true;
+
+        sendButton.textContent = "Sending...";
+
+        typingIndicator.classList.add("show");
+
+        suggestionButtons.forEach(button => {
+            button.disabled = true;
+        });
+
+
+        try {
+
+            const response = await fetch("/chatbot/reply", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+
+                body: JSON.stringify({
+                    message: cleanMessage
+                })
+
+            });
+
+
+            // CHECK RESPONSE TYPE
+
+            const contentType =
+                response.headers.get("content-type") || "";
+
+
+            if (!contentType.includes("application/json")) {
+
+                if (response.status === 401 ||
+                    response.redirected) {
+
+                    throw new Error(
+                        "Your login session may have expired. Please login again."
+                    );
+
+                }
+
+                throw new Error(
+                    "The server returned an invalid response. Please check the Flask backend."
+                );
+
+            }
+
+
+            const data = await response.json();
+
+
+            // CHECK SERVER RESPONSE
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.reply ||
+                    data.error ||
+                    "The server could not process your question."
+                );
+
+            }
+
+
+            // DISPLAY BOT ANSWER
+
+            if (typeof data.reply === "string" &&
+                data.reply.trim() !== "") {
+
+                addMessage("EduBot", data.reply);
+
+            } else {
+
+                addMessage(
+                    "EduBot",
+                    "Sorry, I could not generate an answer. Please try asking your question differently."
+                );
+
+            }
+
+
+        } catch (error) {
+
+            console.error("EduBot Error:", error);
+
+            addMessage(
+                "EduBot",
+                "Sorry, I am unable to connect to the academic assistant right now.\n\nPlease check whether the Flask server is running and try again.\n\nError: " + error.message
+            );
+
+        } finally {
+
+            isSending = false;
+
+            sendButton.disabled = false;
+
+            sendButton.textContent = "Send ➤";
+
+            typingIndicator.classList.remove("show");
+
+            suggestionButtons.forEach(button => {
+                button.disabled = false;
+            });
+
+            userInput.focus();
+
+        }
+
+    }
+
+
+    // FORM SUBMISSION
+
+    chatForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        sendMessage(userInput.value);
+
+    });
+
+
+    // SUGGESTED QUESTIONS
+
+    suggestionButtons.forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            const question = this.dataset.question;
+
+            sendMessage(question);
+
+        });
+
+    });
+
+
+    // AUTO FOCUS
+
+    window.addEventListener("load", function() {
+
+        userInput.focus();
+
+    });
+
+</script>
+
+</body>
+</html>

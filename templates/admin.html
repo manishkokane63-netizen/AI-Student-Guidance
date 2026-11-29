@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold mb-2">Admin Dashboard</h2>
+    <p class="text-secondary">Student Admission Management System</p>
+
+    <div class="row g-4 mt-3">
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <h6>Total Registered Students</h6>
+                <h2 class="text-primary">{{ total_students }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <h6>Academic Guidance</h6>
+                <h2 class="text-success">Active</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <h6>System Status</h6>
+                <h2 class="text-success">Online</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mt-4 p-4">
+        <h4>Registered Students</h4>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Graduation</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.graduation_course }}</td>
+                        <td>{{ student.graduation_percentage }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

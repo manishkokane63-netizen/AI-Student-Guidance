@@ -1,0 +1,202 @@
+
+{% extends "base.html" %}
+{% block title %}Student Registration{% endblock %}
+
+{% block content %}
+
+<style>
+    .register-section {
+        background: #f4f6fb;
+        padding: 45px 0;
+    }
+
+    .register-card {
+        max-width: 850px;
+        margin: auto;
+        padding: 35px;
+        border-radius: 16px;
+    }
+
+    .form-heading {
+        color: #172554;
+        font-weight: 800;
+    }
+
+    .section-heading {
+        color: #5145cd;
+        font-weight: 700;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 10px;
+        margin: 25px 0 18px;
+    }
+
+    .form-label {
+        font-weight: 600;
+    }
+</style>
+
+<section class="register-section">
+    <div class="container">
+
+        <div class="card register-card">
+
+            <div class="text-center mb-4">
+                <h2 class="form-heading">Student Registration</h2>
+                <p class="text-secondary">
+                    Create your account and submit your academic details.
+                </p>
+            </div>
+
+            <form method="POST" action="/register">
+                <form method="POST" action="/register">
+
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <div class="row g-3">
+
+                <h5 class="section-heading">1. Personal Information</h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name"
+                               class="form-control"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email"
+                               class="form-control"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="tel" name="phone"
+                               class="form-control"
+                               placeholder="Enter mobile number" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" name="dob"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Category</label>
+                        <select name="category" class="form-select" required>
+                            <option value="">Select Category</option>
+                            <option>General</option>
+                            <option>OBC</option>
+                            <option>SC</option>
+                            <option>ST</option>
+                            <option>EWS</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Mathematics in 12th</label>
+                        <select name="mathematics" class="form-select" required>
+                            <option value="">Select Option</option>
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <h5 class="section-heading">2. Academic Information</h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">12th Percentage</label>
+                        <input type="number" name="twelfth"
+                               class="form-control"
+                               min="0" max="100" step="0.01"
+                               placeholder="Enter percentage" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Graduation Course</label>
+                        <input type="text" name="graduation_course"
+                               class="form-control"
+                               placeholder="e.g. BCA, BSc, BCom" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Graduation Percentage</label>
+                        <input type="number" name="graduation_percentage"
+                               class="form-control"
+                               min="0" max="100" step="0.01"
+                               placeholder="Enter percentage" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Post Graduation Course (Optional)</label>
+                        <input type="text" name="post_graduation_course"
+                               class="form-control"
+                               placeholder="Enter course if applicable">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Post Graduation Percentage (Optional)</label>
+                        <input type="number" name="post_graduation_percentage"
+                               class="form-control"
+                               min="0" max="100" step="0.01"
+                               placeholder="Enter percentage">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Entrance Exam Score (Optional)</label>
+                        <input type="number" name="entrance_score"
+                               class="form-control"
+                               placeholder="Enter score">
+                    </div>
+
+                </div>
+
+                <h5 class="section-heading">3. Account Information</h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password"
+                               class="form-control"
+                               placeholder="Create password" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" name="confirm_password"
+                               class="form-control"
+                               placeholder="Confirm password" required>
+                    </div>
+
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-main btn-lg">
+                        Submit Registration
+                    </button>
+                </div>
+
+                <p class="text-center mt-3 mb-0">
+                    Already registered?
+                    <a href="/login">Login Here</a>
+                </p>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

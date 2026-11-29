@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard-section {
+    background: #f4f6fb;
+    min-height: 75vh;
+    padding: 40px 0;
+}
+
+.welcome-card {
+    background: linear-gradient(120deg, #101b3d, #5145cd);
+    color: white;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.info-card {
+    padding: 25px;
+    height: 100%;
+}
+
+.info-label {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    color: #172554;
+    font-weight: 700;
+    font-size: 17px;
+}
+</style>
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="welcome-card mb-4">
+            <h2>Welcome, {{ student.name }}!</h2>
+            <p class="mb-0">
+                Welcome to your AI-Enabled Smart Student Guidance Dashboard.
+            </p>
+        </div>
+
+        <h4 class="fw-bold mb-3">Student Profile</h4>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="card info-card">
+                    <h5 class="fw-bold mb-3">Personal Information</h5>
+
+                    <p class="info-label">Full Name</p>
+                    <p class="info-value">{{ student.name }}</p>
+
+                    <p class="info-label">Email Address</p>
+                    <p class="info-value">{{ student.email }}</p>
+
+                    <p class="info-label">Mobile Number</p>
+                    <p class="info-value">{{ student.phone }}</p>
+
+                    <p class="info-label">Category</p>
+                    <p class="info-value">{{ student.category }}</p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card info-card">
+                    <h5 class="fw-bold mb-3">Academic Information</h5>
+
+                    <p class="info-label">12th Percentage</p>
+                    <p class="info-value">{{ student.twelfth }}%</p>
+
+                    <p class="info-label">Graduation Course</p>
+                    <p class="info-value">{{ student.graduation_course }}</p>
+
+                    <p class="info-label">Graduation Percentage</p>
+                    <p class="info-value">{{ student.graduation_percentage }}%</p>
+
+                    <p class="info-label">Post Graduation</p>
+                    <p class="info-value">
+                        {{ student.post_graduation_course or "Not Applicable" }}
+                    </p>
+
+                    <p class="info-label">Mathematics in 12th</p>
+                    <p class="info-value">{{ student.mathematics }}</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card p-4 mt-4">
+            <h5 class="fw-bold">🤖 AI Academic Guidance</h5>
+
+            <p class="text-secondary">
+                Get personalized course recommendations based on your
+                academic profile and career interests.
+            </p>
+            <a href="{{ url_for('chatbot') }}"
+   class="btn btn-primary mt-2">
+    🤖 Chat with EduBot
+</a>
+
+           <a href="{{ url_for('recommendation') }}" class="btn btn-main">
+    Get AI Recommendations →
+</a>
+        </div>
+
+        <div class="mt-4">
+            <a href="/logout" class="btn btn-danger">
+                Logout
+            </a>
+        </div>
+
+
+    </div>
+</section>
+
+{% endblock %}
+<!-- EduBot Section -->
+<div class="container mt-4 mb-4">
+    <div class="card shadow p-4">
+        <h3>🤖 EduBot - Academic Assistant</h3>
+
+        <p>
+            Get guidance about admission, fees, courses,
+            eligibility and career opportunities.
+        </p>
+
+        <a href="{{ url_for('chatbot') }}"
+           class="btn btn-primary">
+            Start Chat with EduBot
+        </a>
+    </div>
+</div>

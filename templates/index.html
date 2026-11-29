@@ -1,0 +1,166 @@
+
+{% extends "base.html" %}
+{% block title %}Home | AI Smart Admission{% endblock %}
+
+{% block content %}
+
+<style>
+.hero {
+    background: linear-gradient(120deg, #101b3d, #5145cd);
+    color: white;
+    padding: 85px 0;
+}
+
+.hero h1 {
+    font-size: 46px;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #e0e7ff;
+    line-height: 1.8;
+}
+
+.service-card {
+    padding: 30px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+}
+
+.service-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-weight: 800;
+    color: #172554;
+}
+</style>
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+                <span class="badge bg-light text-primary p-2 mb-3">
+                    AI POWERED EDUCATION PLATFORM
+                </span>
+
+                <h1>
+                    Smart Admission & Academic Guidance
+                </h1>
+
+                <p class="mt-3">
+                    Make smarter educational decisions with our
+                    AI-enabled student admission and academic
+                    guidance platform.
+                </p>
+
+                <a href="/register" class="btn btn-light btn-lg mt-3">
+                    Apply Now →
+                </a>
+
+                <a href="/login"
+                   class="btn btn-outline-light btn-lg mt-3 ms-2">
+                    Student Login
+                </a>
+            </div>
+
+            <div class="col-lg-5 mt-5 mt-lg-0">
+                <div class="card p-4 text-dark">
+                    <h3 class="fw-bold">Your Future Starts Here</h3>
+                    <p class="text-secondary">
+                        Explore opportunities and plan your
+                        academic journey.
+                    </p>
+
+                    <div class="p-3 rounded mb-2 bg-light">
+                        🎓 Smart Admission Management
+                    </div>
+
+                    <div class="p-3 rounded mb-2 bg-light">
+                        🤖 AI Academic Guidance
+                    </div>
+
+                    <div class="p-3 rounded bg-light">
+                        📊 Student Dashboard
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+
+    <h2 class="section-title text-center mb-2">
+        Our Services
+    </h2>
+
+    <p class="text-secondary text-center mb-5">
+        Everything you need for your academic journey.
+    </p>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card service-card">
+                <div class="service-icon">🎓</div>
+                <h4>Online Admission</h4>
+                <p class="text-secondary">
+                    Submit your academic details through
+                    a simple online admission application.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card service-card">
+                <div class="service-icon">🤖</div>
+                <h4>AI Academic Guidance</h4>
+                <p class="text-secondary">
+                    Get personalized learning suggestions
+                    and academic recommendations.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card service-card">
+                <div class="service-icon">📊</div>
+                <h4>Student Dashboard</h4>
+                <p class="text-secondary">
+                    Access your student profile and
+                    admission application details.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="container mb-5">
+    <div class="card p-5 text-center">
+        <h2 class="section-title">
+            Ready to Start Your MCA Journey?
+        </h2>
+
+        <p class="text-secondary mt-2">
+            Register today and explore your academic opportunities.
+        </p>
+
+        <a href="/register"
+           class="btn btn-main btn-lg mt-3">
+            Create Student Account
+        </a>
+    </div>
+</section>
+
+{% endblock %}
